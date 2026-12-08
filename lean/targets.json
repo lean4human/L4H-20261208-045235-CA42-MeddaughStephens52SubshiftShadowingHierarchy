@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045235-CA42-MeddaughStephens52SubshiftShadowingHierarchy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which positive integers $N$ does there exist a finite-alphabet two-sided subshift with neighborhood $(N+1)$-shadowing that fails to have neighborhood $N$-shadowing?\n\nThe proposed classification is that every positive integer $N$ occurs. The subshift may depend on $N$.",
+          "title": "Meddaugh–Stephens Question 5.2 (Neighborhood Shadowing Hierarchy for Subshifts)",
+          "value": "The classification determines which finite increases in the tracer-set budget strictly enlarge the class of subshifts that can trace every forward-time pseudo-orbit with arbitrarily close initial tracers."
+        },
+        "zh": {
+          "statement": "对哪些正整数 $N$，存在一个有限字母表上的双边子移位，它具有邻域 $(N+1)$-跟踪性质，但不具有邻域 $N$-跟踪性质？\n\n拟证的分类是每个正整数 $N$ 都满足上述条件。子移位可以随 $N$ 而变。",
+          "title": "Meddaugh–Stephens 问题 5.2（子移位的邻域跟踪分级）",
+          "value": "这一分类刻画了每相邻的两个有限基数上界之间是否存在严格差异，追踪集合须从彼此任意接近的初始点出发并覆盖整条正向伪轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Meddaugh",
+          "Elyssa Stephens"
+        ],
+        "locator": "Section 5, Question 5.2. See Definition 2.1 and Section 2 for the subshift convention.",
+        "path": "README.md",
+        "prior_credit": "Meddaugh and Stephens pose the general classification. Their Theorems 3.2 and 3.7 and Example 3.6 supply the strict $N=1$ level using a subshift with neighborhood two-shadowing that is not of finite type. Section 5 records that the authors had not found the $N=2$ separation. The pinned TrureTuring construction gives all positive levels. Its Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+        "revision": "f64801bdab7a11869a3dbcf815f7401c78b41514",
+        "sha256": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81"
+      },
+      "state": "preparing",
+      "target_digest": "c64572f5ba13fd9e8838f1490e5c39a11605d353ffccbe82849e1e7fb4484421"
+    }
+  }
 }
