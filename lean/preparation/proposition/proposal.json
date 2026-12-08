@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The proposed classification is that every positive integer $N$ occurs. The subshift may depend on $N$.",
+      "id": "positive_levels",
+      "lean_fragment": "∀ N : ℕ, 1 ≤ N → MeddaughStephens.StrictLevel N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subshift is a nonempty closed shift-invariant subset $X$ of $\\mathcal A^{\\mathbb Z}$ for a finite discrete alphabet $\\mathcal A$, with the left shift $(\\sigma x)_j=x_{j+1}$ and a metric compatible with the product topology.",
+      "id": "subshift",
+      "lean_fragment": "∃ X : Subshift (↥(Finset.range k)) ℤ,\n      X.carrier.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $\\varepsilon>0$ there exists $\\delta>0$ such that each sequence $(x_i)_{i\\ge 0}$ in $X$ satisfying $d(\\sigma x_i,x_{i+1})<\\delta$ for all $i\\ge0$",
+      "id": "pseudo_orbit",
+      "lean_fragment": "∀ ε > 0, ∃ δ > 0, ∀ z : ℕ → X,\n    (∀ i : ℕ, dist (f (z i)) (z (i + 1)) < δ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a fixed nonempty finite set $A\\subset X$ with $|A|\\le k$ and $\\operatorname{diam}(A)<\\varepsilon$",
+      "id": "initial_set",
+      "lean_fragment": "∃ A : Finset X, A.Nonempty ∧ A.card ≤ N ∧ Metric.diam (A : Set X) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $i\\ge0$ some $a\\in A$ satisfies $d(\\sigma^i a,x_i)<\\varepsilon$. The element $a$ may depend on $i$.",
+      "id": "timewise_tracing",
+      "lean_fragment": "∀ i : ℕ, Metric.infDist (z i) (f^[i] '' (A : Set X)) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with neighborhood $(N+1)$-shadowing that fails to have neighborhood $N$-shadowing?",
+      "id": "separation",
+      "lean_fragment": "NeighborhoodShadowing (N + 1) (shift X) ∧\n        ¬ NeighborhoodShadowing N (shift X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f64801bdab7a11869a3dbcf815f7401c78b41514",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies all positive integers as the answer to Question 5.2. The witness may depend on the level. It uses the paper’s two-sided configuration space and the forward pseudo-orbits of Definition 2.1.",
+      "credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "motivation": "The closing section asks which increases in the number of initially nearby tracers give a strict gain in shadowing for subshifts.",
+      "statement": "For which positive integers $N$ does there exist a finite-alphabet two-sided subshift with neighborhood $(N+1)$-shadowing that fails to have neighborhood $N$-shadowing?\n\nThe proposed classification is that every positive integer $N$ occurs. The subshift may depend on $N$.",
+      "title": "Meddaugh–Stephens Question 5.2 (Neighborhood Shadowing Hierarchy for Subshifts)"
+    },
+    "zh": {
+      "contribution": "目标将问题 5.2 的答案明确为所有正整数。见证可随层级改变，配置采用论文的双边全移位，伪轨道时间采用定义 2.1 的正向自然数时间。",
+      "credit": "Jonathan Meddaugh 与 Elyssa Stephens 在 2025 年 9 月 4 日的 arXiv:2509.04312v1 中提出问题 5.2。例 3.6 和定理 3.7 结合有限型判据给出 N=1。所引 TrureTuring Blueprint 将间隔等差数列构造和相位覆盖归功于 Pro 方案，将 Lean 实现归功于 Codex。",
+      "motivation": "论文结语研究增大初始彼此接近的追踪点数量上界，何时会严格扩大具有相应跟踪性质的子移位类。",
+      "statement": "对哪些正整数 $N$，存在一个有限字母表上的双边子移位，它具有邻域 $(N+1)$-跟踪性质，但不具有邻域 $N$-跟踪性质？\n\n拟证的分类是每个正整数 $N$ 都满足上述条件。子移位可以随 $N$ 而变。",
+      "title": "Meddaugh–Stephens 问题 5.2（子移位的邻域跟踪分级）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045235-CA42-MeddaughStephens52SubshiftShadowingHierarchy",
+  "review_scope": {
+    "boundary_cases": "N=1 is settled in the paper by Section 3 with the Section 2 finite-type criterion. For N=2 the authors explicitly report no example. The proposed answer includes every larger finite level.",
+    "correspondence": {
+      "conclusion": "For each N, one subshift satisfies neighborhood (N+1)-shadowing and fails neighborhood N-shadowing.",
+      "correspondence": "The Lean target expresses the candidate classification of every positive level. It preserves the ordered pseudo-orbit and tracer quantifiers and uses equivalent finite-image infimum distance.",
+      "definitions": "Finite alphabet, closed shift-invariant carrier, restricted left shift, compact product topology and natural-time pseudo-orbits. Neighborhood shadowing uses one fixed nonempty finite tracer set with small initial diameter. Section 2 prints the infimum of powers 2^(-i) over disagreeing windows, which vanishes on distinct configurations. The frozen statement uses a genuine compatible product metric. On the compact carrier, identity maps between compatible metrics are uniformly continuous in both directions. Transport the accuracy with a margin of ε/2 and transport the tolerance in reverse. This preserves initial diameter and timewise strict tracing with the same finite set.",
+      "hypotheses": "N is any positive integer and the witness is a finite-alphabet two-sided subshift.",
+      "reviewer": "site-review-vwWloKWVl-gBr1pt9m76NbYojv-jd4JxTitGhFptgko",
+      "scope": "Question 5.2 as posed for the standard two-sided subshift of Section 2. Question 5.1 has the larger domain of arbitrary compact metric dynamical systems. Separately requiring one-sided configurations or two-sided pseudo-orbit time is outside this target.",
+      "source_statement": "Meddaugh and Stephens, arXiv:2509.04312v1, Section 5, Question 5.2 (https://arxiv.org/html/2509.04312v1#S5.Thmtheorem2), and Section 2, Definition 2.1."
+    },
+    "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+    "domains": "Positive N, a finite discrete alphabet, configurations indexed by integers and pseudo-orbits indexed by naturals including zero.",
+    "nonvacuity": "The witness carrier and tracer set must each be nonempty. The explicit binary subshift has the all-zero point.",
+    "preparer": "site-publication-f64801bdab7a11869a3dbcf815f7401c78b41514",
+    "reviewer": "site-review-vwWloKWVl-gBr1pt9m76NbYojv-jd4JxTitGhFptgko",
+    "source_sha256": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81",
+    "target_digest": "c64572f5ba13fd9e8838f1490e5c39a11605d353ffccbe82849e1e7fb4484421"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Meddaugh",
+      "Elyssa Stephens"
+    ],
+    "locator": "Section 5, Question 5.2. See Definition 2.1 and Section 2 for the subshift convention.",
+    "path": "README.md",
+    "prior_credit": "Meddaugh and Stephens pose the general classification. Their Theorems 3.2 and 3.7 and Example 3.6 supply the strict $N=1$ level using a subshift with neighborhood two-shadowing that is not of finite type. Section 5 records that the authors had not found the $N=2$ separation. The pinned TrureTuring construction gives all positive levels. Its Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+    "revision": "f64801bdab7a11869a3dbcf815f7401c78b41514",
+    "sha256": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81"
+  },
+  "source_digest": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81",
+  "sources": {
+    "README.md": {
+      "sha256": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.SymbolicDynamics.Basic\nimport Mathlib.Topology.MetricSpace.PiNat\nimport Mathlib.Topology.Instances.Nat\nimport Mathlib.Topology.UniformSpace.DiscreteUniformity\n\nopen Function SymbolicDynamics.FullShift\n\n/-- Definition 2.1 for forward-time pseudo-orbits. -/\ndef MeddaughStephens.NeighborhoodShadowing (N : ℕ) {X : Type*} [MetricSpace X]\n    (f : X → X) : Prop :=\n  ∀ ε > 0, ∃ δ > 0, ∀ z : ℕ → X,\n    (∀ i : ℕ, dist (f (z i)) (z (i + 1)) < δ) →\n    ∃ A : Finset X, A.Nonempty ∧ A.card ≤ N ∧ Metric.diam (A : Set X) < ε ∧\n      ∀ i : ℕ, Metric.infDist (z i) (f^[i] '' (A : Set X)) < ε\n\n/-- The restriction of the left shift by one to a two-sided subshift. -/\ndef MeddaughStephens.shift {A : Type*} [TopologicalSpace A] (X : Subshift A ℤ)\n    (x : X.carrier) : X.carrier :=\n  ⟨SymbolicDynamics.FullShift.shift 1 x.1, X.mapsTo 1 x.2⟩\n\n/-- The levels at which strict inclusion is witnessed by a finite-alphabet subshift. -/\ndef MeddaughStephens.StrictLevel (N : ℕ) : Prop :=\n  ∃ k : ℕ,\n    letI : MetricSpace (ℤ → ↥(Finset.range k)) := PiCountable.metricSpace\n    ∃ X : Subshift (↥(Finset.range k)) ℤ,\n      X.carrier.Nonempty ∧ NeighborhoodShadowing (N + 1) (shift X) ∧\n        ¬ NeighborhoodShadowing N (shift X)\n\n/-- Question 5.2 with the proposed classification of all adjacent levels. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N → MeddaughStephens.StrictLevel N\n",
+    "state": "preparing",
+    "target_digest": "c64572f5ba13fd9e8838f1490e5c39a11605d353ffccbe82849e1e7fb4484421"
+  },
+  "target_id": "proposition"
+}

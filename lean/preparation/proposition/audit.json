@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Section 5 records N=1 as known and explicitly reports that the authors had not found a witness for N=2.",
+      "clause": "positive_levels",
+      "conclusion": "The proposed answer identifies the set of eligible levels with the positive integers.",
+      "definitions": "Section 2 distinguishes positive ℕ from ω = ℕ ∪ {0}. StrictLevel expresses having the required separation at a given level.",
+      "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "hypotheses": "The sole restriction on N is 1 ≤ N.",
+      "nonvacuity": "The construction works at m=N+2 for each level and supplies a nonempty witness.",
+      "quantifiers": "The outside universal quantifier ranges over each positive integer. The existence of a witness is inside it.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier vacuously satisfies every shadowing bound and cannot witness failure at N. This review covers the two-sided state space used in the source definition.",
+      "clause": "subshift",
+      "conclusion": "The witness is a nonempty subshift equipped with the actual shift.",
+      "definitions": "Subshift packages a closed carrier invariant under the integer shift action. FullShift.shift 1 restricts to the left shift. The ambient countable product metric induces the stated topology.",
+      "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "hypotheses": "Letters are finite and discrete and states have integer coordinates. A finite alphabet can be relabeled by Finset.range k.",
+      "nonvacuity": "The binary construction has the all-zero configuration.",
+      "quantifiers": "The target chooses a finite alphabet of size k and a subshift for each N.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included. Bi-infinite configurations do not change the natural-time domain in Definition 2.1.",
+      "clause": "pseudo_orbit",
+      "conclusion": "The tracer condition must hold for each qualifying sequence.",
+      "definitions": "A pseudo-orbit is a natural-time sequence whose adjacent transition errors obey the stated strict bound.",
+      "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "hypotheses": "All coordinates of the sequence lie in the subshift and every transition satisfies the tolerance.",
+      "nonvacuity": "Every true forward orbit is a pseudo-orbit for each positive tolerance.",
+      "quantifiers": "Each positive accuracy receives one positive tolerance before quantifying over all pseudo-orbits.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has diameter zero and gives ordinary shadowing at budget one.",
+      "clause": "initial_set",
+      "conclusion": "The same set serves throughout. Its initial diameter is the size constraint specific to neighborhood shadowing.",
+      "definitions": "Finset models the finite set, Finset.card its cardinality and Metric.diam its diameter in the inherited metric.",
+      "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "hypotheses": "Members belong to the carrier. The set is nonempty, its size is at most the budget and its initial diameter is strictly below the accuracy.",
+      "nonvacuity": "A point must trace at time zero. Nonemptiness also gives the intended real-valued set-distance semantics in Lean.",
+      "quantifiers": "There is one finite set for the whole pseudo-orbit, chosen before quantifying over times.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero compares with the fixed set itself. Later images need no extra diameter bound.",
+      "clause": "timewise_tracing",
+      "conclusion": "At every i, an ith iterate of a member approximates the pseudo-orbit point within ε.",
+      "definitions": "The distance to a nonempty finite image is the minimum of the point distances. The strict infimum bound is equivalent to existence of a member with strict pointwise bound.",
+      "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "hypotheses": "Use the ith iterate of the shift and the same fixed finite set.",
+      "nonvacuity": "The image of the nonempty finite set stays nonempty at every iterate.",
+      "quantifiers": "All natural times must be covered, with a possibly different tracer from the same set at each time.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 separates neighborhood two-shadowing from ordinary shadowing. N=2 gives the first separation highlighted as unknown by the authors.",
+      "clause": "separation",
+      "conclusion": "The witness shows strict inclusion of adjacent levels, since neighborhood shadowing is monotone in the budget.",
+      "definitions": "Both predicates use the same shift and the same Definition 2.1 with different budgets.",
+      "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "hypotheses": "The allowed cardinalities differ by exactly one. The negation applies to the entire property at budget N.",
+      "nonvacuity": "The formal upper and lower bounds apply to the same explicit lacunary subshift.",
+      "quantifiers": "The same witness satisfies the upper property and fails the lower property at each N.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.2 in arXiv:2509.04312v1, dated 4 September 2025. Example 3.6, Theorem 3.7 and the finite-type criterion give the N=1 case. The cited TrureTuring Blueprint credits the lacunary construction and phase-cover argument to the supplied Pro proposal and the Lean implementation to Codex.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56cd9e6a65473f975b169784067c2ceed2df7af93d6ffd9073ba61165dd7d396",
+  "repository": "lean4human/L4H-20261208-045235-CA42-MeddaughStephens52SubshiftShadowingHierarchy",
+  "reviewer_operation": "site-review-vwWloKWVl-gBr1pt9m76NbYojv-jd4JxTitGhFptgko",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Version 1 Section 5 poses Question 5.2 explicitly and gives partial context. Section 2 supplies the domain, indexing, shift and Definition 2.1. The anchors cover the exact classification, witness domain, transition bound, fixed initially small tracer set, every-time tracking and both directions of the strict separation. Section 2 prints the infimum of powers 2^(-i) over disagreeing windows, which vanishes on distinct configurations. The frozen statement uses a genuine compatible product metric. On the compact carrier, identity maps between compatible metrics are uniformly continuous in both directions. Transport the accuracy with a margin of ε/2 and transport the tolerance in reverse. This preserves initial diameter and timewise strict tracing with the same finite set.",
+  "source_digest": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81",
+  "target_id": "proposition"
+}
