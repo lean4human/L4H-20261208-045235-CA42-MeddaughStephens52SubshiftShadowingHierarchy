@@ -24,6 +24,30 @@
           "value": "这一分类刻画了每相邻的两个有限基数上界之间是否存在严格差异，追踪集合须从彼此任意接近的初始点出发并覆盖整条正向伪轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "N=1 is settled in the paper by Section 3 with the Section 2 finite-type criterion. For N=2 the authors explicitly report no example. The proposed answer includes every larger finite level.",
+        "correspondence": {
+          "conclusion": "For each N, one subshift satisfies neighborhood (N+1)-shadowing and fails neighborhood N-shadowing.",
+          "correspondence": "The Lean target expresses the candidate classification of every positive level. It preserves the ordered pseudo-orbit and tracer quantifiers and uses equivalent finite-image infimum distance.",
+          "definitions": "Finite alphabet, closed shift-invariant carrier, restricted left shift, compact product topology and natural-time pseudo-orbits. Neighborhood shadowing uses one fixed nonempty finite tracer set with small initial diameter. Section 2 prints the infimum of powers 2^(-i) over disagreeing windows, which vanishes on distinct configurations. The frozen statement uses a genuine compatible product metric. On the compact carrier, identity maps between compatible metrics are uniformly continuous in both directions. Transport the accuracy with a margin of ε/2 and transport the tolerance in reverse. This preserves initial diameter and timewise strict tracing with the same finite set.",
+          "hypotheses": "N is any positive integer and the witness is a finite-alphabet two-sided subshift.",
+          "reviewer": "site-review-vwWloKWVl-gBr1pt9m76NbYojv-jd4JxTitGhFptgko",
+          "scope": "Question 5.2 as posed for the standard two-sided subshift of Section 2. Question 5.1 has the larger domain of arbitrary compact metric dynamical systems. Separately requiring one-sided configurations or two-sided pseudo-orbit time is outside this target.",
+          "source_statement": "Meddaugh and Stephens, arXiv:2509.04312v1, Section 5, Question 5.2 (https://arxiv.org/html/2509.04312v1#S5.Thmtheorem2), and Section 2, Definition 2.1."
+        },
+        "dependencies": "Mathlib Subshift, PiCountable.metricSpace, iterate, Finset, Metric.diam and Metric.infDist. The complete positive answer was independently compiled against the frozen target from the actual upstream declaration lacunary_shadowing_hierarchy at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+        "domains": "Positive N, a finite discrete alphabet, configurations indexed by integers and pseudo-orbits indexed by naturals including zero.",
+        "evidence": {
+          "audit_sha256": "a32b32952fba04917320359950bd938e131104e78f3f9ceae86d62cbeb7bf45f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56cd9e6a65473f975b169784067c2ceed2df7af93d6ffd9073ba61165dd7d396"
+        },
+        "nonvacuity": "The witness carrier and tracer set must each be nonempty. The explicit binary subshift has the all-zero point.",
+        "preparer": "site-publication-f64801bdab7a11869a3dbcf815f7401c78b41514",
+        "reviewer": "site-review-vwWloKWVl-gBr1pt9m76NbYojv-jd4JxTitGhFptgko",
+        "source_sha256": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81",
+        "target_digest": "c64572f5ba13fd9e8838f1490e5c39a11605d353ffccbe82849e1e7fb4484421"
+      },
       "source": {
         "authors": [
           "Jonathan Meddaugh",
@@ -35,7 +59,7 @@
         "revision": "f64801bdab7a11869a3dbcf815f7401c78b41514",
         "sha256": "f7f41055f0954d4b5ae0820987ce71b454750f9b3ab8891aa3b90d24e337bf81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c64572f5ba13fd9e8838f1490e5c39a11605d353ffccbe82849e1e7fb4484421"
     }
   }
